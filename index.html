@@ -3,33 +3,49 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NLP Online Presence — Project Discovery Questionnaire</title>
+    <title>Bringing Your NLP Practice Online — Notes for Mišo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
-        /* Calming Natural Palette */
-        --bg-page: #f4f5f0; /* Warm stone / unbleached linen */
-        --bg-card: #fcfcfa; /* Soft organic off-white */
-        --bg-subtle: #e9ede4; /* Pale sage tint */
-        --text-main: #263029; /* Deep forest charcoal */
-        --text-muted: #58665c; /* Muted moss slate */
-        --accent-primary: #4a6b56; /* Grounded sage green */
-        --accent-hover: #385242; /* Deeper pine green */
-        --accent-soft: #d5dfd7; /* Soft eucalyptus border */
-        --border-light: #dce0d5;
-        --focus-ring: rgba(74, 107, 86, 0.25);
-        --error-text: #8c3b3b;
-        --error-bg: #f9efef;
+        /* Calming Natural & Pastel Botanical Palette */
+        --bg-canvas: #f3f1eb;
+        --bg-paper: rgba(252, 250, 245, 0.94);
+        --bg-sage-wash: #e6eee3;
+        --bg-sage-active: #dce8d8;
+        --bg-peach-wash: #f6e9e1;
+        --bg-mist-wash: #e5edf0;
 
-        /* Layout & Typography */
-        --radius-md: 10px;
-        --radius-lg: 16px;
-        --shadow-soft: 0 8px 24px rgba(38, 48, 41, 0.05);
-        --font-sans:
-          system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          sans-serif;
-        --font-serif: Georgia, "Times New Roman", serif;
+        --ink-primary: #1f2b24;
+        --ink-secondary: #4e5e54;
+        --ink-muted: #76857b;
+
+        --sage-deep: #3d5e49;
+        --sage-hover: #2d4737;
+        --sage-border: #b4c8b8;
+        --clay-accent: #b87d64;
+        --hairline: #ddd8cc;
+        --focus-glow: rgba(61, 94, 73, 0.18);
+
+        --error-ink: #8c3737;
+        --error-bg: #f9eded;
+
+        --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
         --font-mono:
           ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+        --radius-sm: 10px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --shadow-card:
+          0 2px 6px rgba(31, 43, 36, 0.04),
+          0 18px 38px -14px rgba(31, 43, 36, 0.09);
+        --shadow-float: 0 24px 50px -14px rgba(31, 43, 36, 0.15);
       }
 
       *,
@@ -38,201 +54,521 @@
         box-sizing: border-box;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         margin: 0;
-        padding: 2rem 1rem 4rem;
-        background-color: var(--bg-page);
-        color: var(--text-main);
-        font-family: var(--font-sans);
-        line-height: 1.6;
+        min-height: 100vh;
+        color: var(--ink-primary);
+        font-family: var(--font-body);
+        font-size: 15.5px;
+        line-height: 1.65;
         -webkit-font-smoothing: antialiased;
+        position: relative;
+        background-color: var(--bg-canvas);
+        background-image:
+          radial-gradient(
+            ellipse 75% 42% at 50% 0%,
+            rgba(164, 194, 173, 0.36),
+            transparent 72%
+          ),
+          radial-gradient(
+            circle at 12% 38%,
+            rgba(232, 198, 178, 0.28),
+            transparent 42%
+          ),
+          radial-gradient(
+            circle at 88% 68%,
+            rgba(177, 199, 206, 0.28),
+            transparent 45%
+          );
       }
 
-      .container {
-        max-width: 760px;
+      /* Subtle Background Botanical & Wave Pattern Layer */
+      .bg-pattern {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.38;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%236c8a77' stroke-width='0.8'%3E%3Cpath d='M25 45c18-18 42-18 60 0-18 18-42 18-60 0z'/%3E%3Cpath d='M25 45h60'/%3E%3Cpath d='M115 125c0-20 14-36 32-42-6 18-22 32-32 42z'/%3E%3Cpath d='M0 158c22-8 44-8 66 0s44 8 66 0 44-8 48 0'/%3E%3Ccircle cx='142' cy='36' r='3'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 180px 180px;
+      }
+
+      .icon {
+        width: 1.15em;
+        height: 1.15em;
+        flex-shrink: 0;
+        vertical-align: -0.18em;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .icon-lg {
+        width: 1.45rem;
+        height: 1.45rem;
+        color: var(--sage-deep);
+      }
+
+      /* Sticky Top Progress Bar */
+      .progress-bar-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(243, 241, 235, 0.85);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(221, 216, 204, 0.85);
+      }
+
+      .progress-inner {
+        max-width: 860px;
         margin: 0 auto;
+        padding: 0.7rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.82rem;
+        color: var(--ink-secondary);
       }
 
-      /* Header */
-      header {
+      .progress-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: 1.1rem;
+        color: var(--sage-deep);
+        font-weight: 600;
+      }
+
+      .progress-track {
+        flex: 1;
+        max-width: 240px;
+        height: 6px;
+        background: #e3dfd4;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--sage-deep), #5b8269);
+        border-radius: 999px;
+        transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .progress-label {
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        min-width: 86px;
+        text-align: right;
+      }
+
+      /* Main Container */
+      .shell {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 2.75rem 1.25rem 5rem;
+      }
+
+      /* Editorial Hero Header */
+      .hero {
         text-align: center;
-        margin-bottom: 2.5rem;
-        padding: 1rem 0;
+        max-width: 660px;
+        margin: 0 auto 3rem;
+        background: var(--bg-paper);
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius-lg);
+        padding: 2.5rem 2rem 2.1rem;
+        box-shadow: var(--shadow-card);
+        position: relative;
+        overflow: hidden;
       }
 
-      .eyebrow {
-        display: inline-block;
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--bg-sage-wash),
+          var(--sage-border),
+          var(--bg-peach-wash)
+        );
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.42rem 1.05rem;
+        border-radius: 999px;
+        background-color: var(--bg-sage-wash);
+        border: 1px solid var(--sage-border);
         font-size: 0.8rem;
         font-weight: 600;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.05em;
         text-transform: uppercase;
-        color: var(--accent-primary);
-        background-color: var(--bg-subtle);
-        padding: 0.35rem 0.85rem;
-        border-radius: 999px;
-        margin-bottom: 0.75rem;
+        color: var(--sage-deep);
+        margin-bottom: 1.15rem;
       }
 
-      h1 {
-        font-family: var(--font-serif);
+      .hero h1 {
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: clamp(2.3rem, 5.2vw, 3.25rem);
+        line-height: 1.12;
+        letter-spacing: -0.015em;
+        margin: 0 0 1rem;
+        color: var(--ink-primary);
+      }
+
+      .hero h1 em {
+        font-style: italic;
+        color: var(--sage-deep);
         font-weight: 400;
-        font-size: clamp(1.85rem, 4vw, 2.4rem);
-        line-height: 1.25;
-        margin: 0 0 0.75rem;
-        color: var(--text-main);
       }
 
-      .subtitle {
-        max-width: 60ch;
+      .hero p {
         margin: 0 auto;
-        color: var(--text-muted);
-        font-size: 1.05rem;
+        font-size: 1.02rem;
+        color: var(--ink-secondary);
+        max-width: 54ch;
       }
 
-      /* Cards & Sections */
-      .card {
-        background-color: var(--bg-card);
-        border: 1px solid var(--border-light);
-        border-radius: var(--radius-lg);
-        padding: clamp(1.5rem, 4vw, 2.25rem);
-        margin-bottom: 1.75rem;
-        box-shadow: var(--shadow-soft);
-      }
-
-      h2 {
-        font-family: var(--font-serif);
-        font-weight: 400;
-        font-size: 1.45rem;
-        margin: 0 0 0.4rem;
-        color: var(--text-main);
-      }
-
-      .section-intro {
-        margin: 0 0 1.5rem;
-        color: var(--text-muted);
-        font-size: 0.95rem;
-      }
-
-      /* Inspiration Reference List */
-      .reference-grid {
-        display: grid;
-        gap: 1rem;
-      }
-
-      .reference-item {
-        background-color: var(--bg-subtle);
-        border-left: 3px solid var(--accent-primary);
-        padding: 1rem 1.25rem;
-        border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      }
-
-      .reference-header {
+      .hero-pills {
         display: flex;
         flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 0.5rem;
-        margin-bottom: 0.35rem;
+        justify-content: center;
+        gap: 0.55rem;
+        margin-top: 1.5rem;
       }
 
-      .reference-title {
-        font-weight: 600;
-        font-size: 1rem;
-        color: var(--text-main);
-      }
-
-      .reference-link {
-        font-size: 0.85rem;
-        color: var(--accent-primary);
-        text-decoration: none;
+      .soft-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.82rem;
         font-weight: 500;
-        border-bottom: 1px solid var(--accent-soft);
-        transition:
-          color 0.15s ease,
-          border-color 0.15s ease;
+        color: var(--ink-secondary);
+        background: var(--bg-canvas);
+        border: 1px solid var(--hairline);
+        padding: 0.32rem 0.8rem;
+        border-radius: 999px;
       }
 
-      .reference-link:hover {
-        color: var(--accent-hover);
-        border-bottom-color: var(--accent-hover);
+      /* Section Panels */
+      .panel {
+        background-color: var(--bg-paper);
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius-lg);
+        padding: clamp(1.75rem, 4.5vw, 2.65rem);
+        margin-bottom: 2.25rem;
+        box-shadow: var(--shadow-card);
       }
 
-      .reference-desc {
+      .panel-header {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .panel-icon-badge {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 12px;
+        background: var(--bg-sage-wash);
+        border: 1px solid var(--sage-border);
+        display: grid;
+        place-items: center;
+        color: var(--sage-deep);
+        flex-shrink: 0;
+      }
+
+      .panel-header h2 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: clamp(1.55rem, 3vw, 1.92rem);
+        line-height: 1.2;
         margin: 0;
-        font-size: 0.92rem;
-        color: var(--text-muted);
+        color: var(--ink-primary);
       }
 
-      /* Form Controls */
+      .panel-lead {
+        margin: 0.8rem 0 1.75rem;
+        color: var(--ink-secondary);
+        font-size: 0.96rem;
+      }
+
+      /* Bento Reference Grid */
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.05rem;
+      }
+
+      .bento-card {
+        background: linear-gradient(
+          160deg,
+          #f9fbf8 0%,
+          var(--bg-sage-wash) 100%
+        );
+        border: 1px solid rgba(180, 200, 184, 0.75);
+        border-radius: var(--radius-md);
+        padding: 1.25rem 1.35rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition:
+          transform 0.22s ease,
+          box-shadow 0.22s ease,
+          border-color 0.22s ease;
+      }
+
+      .bento-card:nth-child(2) {
+        background: linear-gradient(
+          160deg,
+          #fbf9f6 0%,
+          var(--bg-mist-wash) 100%
+        );
+      }
+
+      .bento-card:nth-child(3) {
+        background: linear-gradient(
+          160deg,
+          #fcfaf7 0%,
+          var(--bg-peach-wash) 100%
+        );
+      }
+
+      .bento-card.wide {
+        grid-column: 1 / -1;
+        background: linear-gradient(
+          120deg,
+          var(--bg-sage-wash) 0%,
+          var(--bg-mist-wash) 55%,
+          var(--bg-peach-wash) 100%
+        );
+      }
+
+      .bento-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--sage-deep);
+        box-shadow: 0 12px 26px -12px rgba(45, 71, 55, 0.22);
+      }
+
+      .bento-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.6rem;
+      }
+
+      .bento-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.74rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--sage-deep);
+        background: rgba(255, 255, 255, 0.82);
+        padding: 0.22rem 0.65rem;
+        border-radius: 999px;
+      }
+
+      .bento-link {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--sage-deep);
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.7);
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        transition:
+          background-color 0.15s ease,
+          color 0.15s ease;
+      }
+
+      .bento-link:hover {
+        background: var(--sage-deep);
+        color: #ffffff;
+      }
+
+      .bento-title {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1.28rem;
+        line-height: 1.25;
+        color: var(--ink-primary);
+        margin: 0 0 0.38rem;
+      }
+
+      .bento-desc {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--ink-secondary);
+        line-height: 1.55;
+      }
+
+      /* Form Fields & Fieldsets */
       fieldset {
         border: none;
         padding: 0;
-        margin: 0 0 1.75rem;
+        margin: 0 0 2rem;
       }
 
       fieldset:last-of-type {
         margin-bottom: 0;
       }
 
-      legend,
-      .question-label {
-        display: block;
-        font-weight: 600;
-        font-size: 1rem;
-        margin-bottom: 0.35rem;
-        color: var(--text-main);
+      .field-group {
+        margin-bottom: 2rem;
       }
 
-      .hint {
+      .field-group:last-child {
+        margin-bottom: 0;
+      }
+
+      legend,
+      .q-title {
+        display: flex;
+        align-items: baseline;
+        gap: 0.35rem;
+        font-weight: 600;
+        font-size: 1.02rem;
+        color: var(--ink-primary);
+        margin-bottom: 0.3rem;
+      }
+
+      .q-num {
+        color: var(--sage-deep);
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 600;
+        font-size: 1.22rem;
+      }
+
+      .q-hint {
         display: block;
         font-size: 0.88rem;
-        color: var(--text-muted);
-        margin-bottom: 0.75rem;
+        color: var(--ink-muted);
+        margin-bottom: 0.85rem;
       }
 
-      .option-group {
+      /* Custom Interactive Option Cards */
+      .choice-list {
         display: grid;
-        gap: 0.55rem;
+        gap: 0.6rem;
       }
 
-      .option-item {
+      .choice-card {
+        position: relative;
         display: flex;
         align-items: flex-start;
-        gap: 0.65rem;
-        padding: 0.65rem 0.85rem;
-        background-color: var(--bg-page);
-        border: 1px solid var(--border-light);
+        gap: 0.85rem;
+        padding: 0.85rem 1.05rem;
+        background-color: #ffffff;
+        border: 1px solid var(--hairline);
         border-radius: var(--radius-md);
         cursor: pointer;
         transition:
-          background-color 0.15s ease,
-          border-color 0.15s ease;
+          background-color 0.18s ease,
+          border-color 0.18s ease,
+          box-shadow 0.18s ease,
+          transform 0.12s ease;
       }
 
-      .option-item:hover {
-        background-color: var(--bg-subtle);
-        border-color: var(--accent-soft);
+      .choice-card:hover {
+        border-color: var(--sage-border);
+        background-color: #f8fbf7;
       }
 
-      .option-item input[type="checkbox"],
-      .option-item input[type="radio"] {
-        margin-top: 0.25rem;
-        accent-color: var(--accent-primary);
-        width: 1.05rem;
-        height: 1.05rem;
+      .choice-card:has(input:checked) {
+        background-color: var(--bg-sage-active);
+        border-color: var(--sage-deep);
+        box-shadow: 0 5px 15px -5px rgba(61, 94, 73, 0.22);
+      }
+
+      .choice-card input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .control-indicator {
+        width: 1.18rem;
+        height: 1.18rem;
+        margin-top: 0.18rem;
         flex-shrink: 0;
-        cursor: pointer;
+        border: 1.5px solid var(--sage-border);
+        background-color: #ffffff;
+        display: grid;
+        place-items: center;
+        transition: all 0.18s ease;
       }
 
-      .option-item span {
-        font-size: 0.95rem;
+      .choice-card input[type="radio"] + .control-indicator {
+        border-radius: 50%;
       }
 
-      .inline-input {
-        margin-top: 0.5rem;
+      .choice-card input[type="checkbox"] + .control-indicator {
+        border-radius: 6px;
       }
 
-      .two-col {
+      .choice-card input:checked + .control-indicator {
+        background-color: var(--sage-deep);
+        border-color: var(--sage-deep);
+      }
+
+      .choice-card input[type="radio"]:checked + .control-indicator::after {
+        content: "";
+        width: 0.44rem;
+        height: 0.44rem;
+        border-radius: 50%;
+        background-color: #ffffff;
+      }
+
+      .choice-card input[type="checkbox"]:checked + .control-indicator::after {
+        content: "";
+        width: 0.35rem;
+        height: 0.65rem;
+        border: solid #ffffff;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg) translate(-1px, -1px);
+      }
+
+      .choice-card input:focus-visible + .control-indicator {
+        box-shadow: 0 0 0 3px var(--focus-glow);
+      }
+
+      .choice-text {
+        font-size: 0.94rem;
+        color: var(--ink-primary);
+        line-height: 1.5;
+      }
+
+      /* Text Inputs & Textareas */
+      .sub-input {
+        margin-top: 0.65rem;
+      }
+
+      .grid-2 {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
         gap: 1rem;
@@ -242,20 +578,27 @@
       input[type="email"],
       textarea {
         width: 100%;
-        padding: 0.75rem 0.9rem;
+        padding: 0.85rem 1rem;
         font-family: inherit;
         font-size: 0.95rem;
-        color: var(--text-main);
+        color: var(--ink-primary);
         background-color: #ffffff;
-        border: 1px solid var(--border-light);
+        border: 1px solid var(--hairline);
         border-radius: var(--radius-md);
         transition:
-          border-color 0.15s ease,
-          box-shadow 0.15s ease;
+          border-color 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+
+      input[type="text"]::placeholder,
+      input[type="email"]::placeholder,
+      textarea::placeholder {
+        color: var(--ink-muted);
+        opacity: 0.85;
       }
 
       textarea {
-        min-height: 96px;
+        min-height: 108px;
         resize: vertical;
       }
 
@@ -263,25 +606,17 @@
       input[type="email"]:focus,
       textarea:focus {
         outline: none;
-        border-color: var(--accent-primary);
-        box-shadow: 0 0 0 3px var(--focus-ring);
-      }
-
-      .field-block {
-        margin-bottom: 1.5rem;
-      }
-
-      .field-block:last-child {
-        margin-bottom: 0;
+        border-color: var(--sage-deep);
+        box-shadow: 0 0 0 4px var(--focus-glow);
       }
 
       .hp-field {
         display: none !important;
       }
 
-      /* Buttons & Actions */
-      .actions {
-        margin-top: 1.75rem;
+      /* Action Buttons */
+      .action-row {
+        margin-top: 2rem;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -292,14 +627,19 @@
         font-family: inherit;
         font-size: 0.96rem;
         font-weight: 600;
-        padding: 0.85rem 1.5rem;
-        border-radius: var(--radius-md);
+        padding: 0.92rem 1.75rem;
+        border-radius: 999px;
         cursor: pointer;
         border: 1px solid transparent;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
         transition:
-          background-color 0.15s ease,
-          transform 0.1s ease,
-          opacity 0.15s ease;
+          background-color 0.18s ease,
+          transform 0.12s ease,
+          box-shadow 0.18s ease,
+          opacity 0.18s ease;
       }
 
       button:active:not(:disabled) {
@@ -307,57 +647,88 @@
       }
 
       button:disabled {
-        opacity: 0.65;
+        opacity: 0.6;
         cursor: not-allowed;
       }
 
       .btn-primary {
-        background-color: var(--accent-primary);
+        background-color: var(--sage-deep);
         color: #ffffff;
+        box-shadow: 0 8px 20px -6px rgba(61, 94, 73, 0.48);
       }
 
       .btn-primary:hover:not(:disabled) {
-        background-color: var(--accent-hover);
+        background-color: var(--sage-hover);
+        box-shadow: 0 10px 24px -6px rgba(45, 71, 55, 0.58);
       }
 
-      .btn-secondary {
-        background-color: var(--bg-subtle);
-        color: var(--text-main);
-        border-color: var(--accent-soft);
+      .btn-soft {
+        background-color: var(--bg-sage-wash);
+        color: var(--ink-primary);
+        border-color: var(--sage-border);
       }
 
-      .btn-secondary:hover:not(:disabled) {
-        background-color: var(--accent-soft);
+      .btn-soft:hover:not(:disabled) {
+        background-color: var(--bg-sage-active);
       }
 
       /* Custom Thank-You Card */
-      .thank-you-card {
+      .thank-you-panel {
         display: none;
-        background-color: var(--bg-card);
-        border: 1px solid var(--accent-soft);
+        background: linear-gradient(180deg, #fcfaf5 0%, #f4f7f2 100%);
+        border: 1px solid var(--sage-border);
         border-radius: var(--radius-lg);
-        padding: clamp(1.75rem, 4vw, 2.5rem);
-        box-shadow: var(--shadow-soft);
+        padding: clamp(2rem, 5vw, 3rem);
+        box-shadow: var(--shadow-float);
+        animation: fadeLift 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      .thank-you-card.visible {
+      .thank-you-panel.visible {
         display: block;
       }
 
-      .thank-you-card h2 {
-        font-size: 1.75rem;
-        margin-bottom: 0.5rem;
+      @keyframes fadeLift {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
-      .md-preview {
-        margin-top: 1.25rem;
-        background-color: var(--bg-page);
-        border: 1px solid var(--border-light);
+      .thank-you-panel h2 {
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: clamp(2rem, 4vw, 2.55rem);
+        line-height: 1.15;
+        margin: 0.85rem 0 0.85rem;
+      }
+
+      .thank-you-message {
+        font-size: 1.05rem;
+        color: var(--ink-primary);
+        margin: 0 0 0.7rem;
+        max-width: 58ch;
+      }
+
+      .thank-you-sub {
+        font-size: 0.94rem;
+        color: var(--ink-secondary);
+        margin: 0 0 1.5rem;
+      }
+
+      .doc-preview {
+        margin-top: 1.75rem;
+        background-color: #ffffff;
+        border: 1px solid var(--hairline);
         border-radius: var(--radius-md);
-        padding: 1rem 1.15rem;
+        padding: 1.25rem 1.4rem;
         font-family: var(--font-mono);
-        font-size: 0.84rem;
-        line-height: 1.55;
+        font-size: 0.83rem;
+        line-height: 1.6;
+        color: var(--ink-primary);
         white-space: pre-wrap;
         word-break: break-word;
         max-height: 360px;
@@ -370,181 +741,251 @@
         padding: 1rem 1.25rem;
         border-radius: var(--radius-md);
         background-color: var(--error-bg);
-        border: 1px solid #e2bcbc;
-        color: var(--error-text);
-        font-size: 0.95rem;
+        border: 1px solid #e0b8b8;
+        color: var(--error-ink);
+        font-size: 0.93rem;
       }
 
       .error-banner.visible {
         display: block;
       }
 
-      footer {
+      /* Footer */
+      .page-footer {
         text-align: center;
-        color: var(--text-muted);
-        font-size: 0.85rem;
-        margin-top: 2rem;
+        margin-top: 3rem;
+        color: var(--ink-muted);
+        font-size: 0.9rem;
+      }
+
+      .page-footer span {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: 1.15rem;
+        color: var(--sage-deep);
+      }
+
+      @media (max-width: 640px) {
+        .bento-grid {
+          grid-template-columns: 1fr;
+        }
+        .progress-brand {
+          display: none;
+        }
+        .hero {
+          padding: 2rem 1.35rem 1.8rem;
+        }
       }
 
       @media print {
-        body {
-          background: #ffffff;
-          padding: 0;
+        body,
+        .bg-pattern {
+          background: #ffffff !important;
           color: #000000;
         }
-        header,
+        .bg-pattern,
+        .progress-bar-wrap,
+        .hero,
         #inspirationSection,
         #discoveryForm,
-        .actions,
-        footer {
+        .action-row,
+        .page-footer {
           display: none !important;
         }
-        .thank-you-card {
+        .shell {
+          padding: 0;
+        }
+        .thank-you-panel {
           display: block !important;
           box-shadow: none;
           border: none;
           padding: 0;
         }
-        .md-preview {
+        .doc-preview {
           max-height: none;
           overflow: visible;
-          border: 1px solid #ccc;
+          border: 1px solid #cccccc;
           background: #ffffff;
         }
       }
     </style>
   </head>
   <body>
-    <div class="container" id="top">
-      <header>
-        <span class="eyebrow">Project Discovery</span>
-        <h1>Bringing Your NLP Practice Online</h1>
-        <h2>Hello Tamara & friend 🌸</h2>
-        <p class="subtitle">
-          A short, relaxed guide to help clarify who you want to help, how you
-          want to work together, and what kind of online space fits you best.
+    <div class="bg-pattern" aria-hidden="true"></div>
+
+    <!-- Live Progress Header -->
+    <div class="progress-bar-wrap" id="progressBarWrap">
+      <div class="progress-inner">
+        <span class="progress-brand">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M12 20V10" />
+            <path d="M12 10C7 10 4 7 4 3c5 0 8 3 8 7z" />
+            <path d="M12 14c5 0 8-3 8-7-5 0-8 3-8 7z" />
+          </svg>
+          Notes for Mišo
+        </span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-label" id="progressLabel">0 of 14 answered</span>
+      </div>
+    </div>
+
+    <main class="shell" id="top">
+      <!-- Hero -->
+      <header class="hero">
+        <div class="hero-badge">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.5l-1.9-5.9L4.2 10.7l5.9-1.9L12 3z"
+            />
+          </svg>
+          Made with care by Mišo
+        </div>
+        <h1>Bringing Your <em>NLP Practice</em> Online</h1>
+        <p>
+          No rigid specs or dry forms here—just a calm little space to map out
+          how you want to share your work, so we can shape something that
+          genuinely feels like you. 🌿
         </p>
+        <div class="hero-pills">
+          <span class="soft-pill">✨ 5-minute read</span>
+          <span class="soft-pill">🌱 Zero pressure</span>
+          <span class="soft-pill">☕ Coffee chat after</span>
+        </div>
       </header>
 
-      <!-- Part 1: Reference Models -->
+      <!-- Part I: Inspiration Gallery -->
       <section
-        class="card"
+        class="panel"
         id="inspirationSection"
         aria-labelledby="inspiration-heading"
       >
-        <h2 id="inspiration-heading">
-          Part 1: Quick Inspiration (5-Minute Look)
-        </h2>
-        <p class="section-intro">
-          Before answering the questions below, take a quick look at these 5
-          different ways NLP practitioners structure their websites. Notice
-          which approach feels most natural to you.
+        <div class="panel-header">
+          <div class="panel-icon-badge" aria-hidden="true">
+            <svg class="icon icon-lg" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <polygon
+                points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"
+              />
+            </svg>
+          </div>
+          <h2 id="inspiration-heading">Five Ways NLP Lives Online</h2>
+        </div>
+        <p class="panel-lead">
+          Before answering anything below, take a quick look at five different
+          ways NLP practitioners set up their sites. Notice which rhythm feels
+          most natural to you. ✨
         </p>
 
-        <div class="reference-grid">
-          <article class="reference-item">
-            <div class="reference-header">
-              <span class="reference-title"
-                >1. The Focused 1:1 Specialist — Pattern Shift Coaching</span
-              >
-              <a
-                class="reference-link"
-                href="https://patternshift-coaching.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                >patternshift-coaching.com ↗</a
-              >
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div>
+              <div class="bento-top">
+                <span class="bento-tag">🎯 01 · Focused 1:1</span>
+                <a
+                  class="bento-link"
+                  href="https://patternshift-coaching.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Visit ↗</a
+                >
+              </div>
+              <h3 class="bento-title">Pattern Shift Coaching</h3>
+              <p class="bento-desc">
+                Built around 1:1 online breakthrough sessions for a single stuck
+                pattern. Explains clearly what NLP is (and isn't), guiding
+                visitors to a free discovery call.
+              </p>
             </div>
-            <p class="reference-desc">
-              Focuses strictly on 1:1 online "breakthrough" sessions for a
-              specific problem. Gives a very clear explanation of what NLP is
-              (and isn't), leading directly to a free discovery call.
-            </p>
           </article>
 
-          <article class="reference-item">
-            <div class="reference-header">
-              <span class="reference-title"
-                >2. The Executive &amp; Leadership Consultant — Rula
-                Husseini</span
-              >
-              <a
-                class="reference-link"
-                href="https://rhusseini.com/services/nlp-coaching/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >rhusseini.com ↗</a
-              >
+          <article class="bento-card">
+            <div>
+              <div class="bento-top">
+                <span class="bento-tag">🧭 02 · Executive &amp; B2B</span>
+                <a
+                  class="bento-link"
+                  href="https://rhusseini.com/services/nlp-coaching/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Visit ↗</a
+                >
+              </div>
+              <h3 class="bento-title">Rula Husseini</h3>
+              <p class="bento-desc">
+                Frames NLP as a practical leadership and communication toolkit
+                rather than "life coaching," walking visitors step-by-step
+                through the first session.
+              </p>
             </div>
-            <p class="reference-desc">
-              Positions NLP as a practical toolkit for professionals and leaders
-              rather than "life coaching." Walks visitors through exactly what
-              happens in the first session.
-            </p>
           </article>
 
-          <article class="reference-item">
-            <div class="reference-header">
-              <span class="reference-title"
-                >3. The Multi-Tiered Life Coach — Faith Hill Coaching</span
-              >
-              <a
-                class="reference-link"
-                href="https://faithhillcoaching.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                >faithhillcoaching.com ↗</a
-              >
+          <article class="bento-card">
+            <div>
+              <div class="bento-top">
+                <span class="bento-tag">🌸 03 · Multi-Tiered</span>
+                <a
+                  class="bento-link"
+                  href="https://faithhillcoaching.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Visit ↗</a
+                >
+              </div>
+              <h3 class="bento-title">Faith Hill Coaching</h3>
+              <p class="bento-desc">
+                Blends 1:1 sessions with weekly group accountability and
+                self-paced online courses, supported by a warm,
+                objection-answering FAQ.
+              </p>
             </div>
-            <p class="reference-desc">
-              Offers multiple ways to work together at different price
-              points—from self-paced online courses and weekly group
-              accountability to 1:1 sessions—backed by a thorough FAQ.
-            </p>
           </article>
 
-          <article class="reference-item">
-            <div class="reference-header">
-              <span class="reference-title"
-                >4. The Structured Program Creator — Eli Bowman</span
-              >
-              <a
-                class="reference-link"
-                href="https://elibowman.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                >elibowman.com ↗</a
-              >
+          <article class="bento-card">
+            <div>
+              <div class="bento-top">
+                <span class="bento-tag">🛤️ 04 · Signature Program</span>
+                <a
+                  class="bento-link"
+                  href="https://elibowman.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Visit ↗</a
+                >
+              </div>
+              <h3 class="bento-title">Eli Bowman</h3>
+              <p class="bento-desc">
+                Pairs personal branding with a structured, fixed-duration
+                mindset program (75Mind) alongside private 1:1 coaching.
+              </p>
             </div>
-            <p class="reference-desc">
-              Combines personal branding with a flagship, fixed-duration mindset
-              program (75Mind) alongside 1:1 coaching.
-            </p>
           </article>
 
-          <article class="reference-item">
-            <div class="reference-header">
-              <span class="reference-title"
-                >5. The Educational Resource Hub — Simply Global NLP</span
-              >
-              <a
-                class="reference-link"
-                href="https://globalnlptraining.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                >globalnlptraining.com ↗</a
-              >
+          <article class="bento-card wide">
+            <div>
+              <div class="bento-top">
+                <span class="bento-tag">📚 05 · Educational Resource Hub</span>
+                <a
+                  class="bento-link"
+                  href="https://globalnlptraining.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Visit ↗</a
+                >
+              </div>
+              <h3 class="bento-title">Simply Global NLP</h3>
+              <p class="bento-desc">
+                Structured around teaching and practitioner training, using a
+                generous library of free NLP techniques, short video demos, and
+                downloadable worksheets to welcome newcomers.
+              </p>
             </div>
-            <p class="reference-desc">
-              Built around teaching and training, using a large library of free
-              NLP techniques, videos, and worksheets to attract visitors and
-              enroll them in courses.
-            </p>
           </article>
         </div>
       </section>
 
-      <!-- Part 2: Discovery Form -->
+      <!-- Discovery Form -->
       <!-- Replace YOUR_FORMSPREE_ID with your Formspree form ID -->
       <form
         id="discoveryForm"
@@ -559,207 +1000,256 @@
           autocomplete="off"
         />
 
-        <!-- Section: Vision & Model -->
-        <section class="card" aria-labelledby="model-heading">
-          <h2 id="model-heading">Part 2: Your Vision &amp; Offerings</h2>
-          <p class="section-intro">
-            There are no wrong answers—just pick what feels right for where you
-            want to start.
+        <!-- Part II: Vision & Offerings -->
+        <section class="panel" aria-labelledby="model-heading">
+          <div class="panel-header">
+            <div class="panel-icon-badge" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24">
+                <path d="M12 20V10" />
+                <path d="M12 10C7 10 4 7 4 3c5 0 8 3 8 7z" />
+                <path d="M12 14c5 0 8-3 8-7-5 0-8 3-8 7z" />
+              </svg>
+            </div>
+            <h2 id="model-heading">Your Vision &amp; Offerings 🌱</h2>
+          </div>
+          <p class="panel-lead">
+            Nothing here is locked in—just go with whatever feels most natural
+            right now.
           </p>
 
-          <div class="field-block">
-            <label class="question-label" for="resonance"
-              >1. Which reference site(s) above resonate most with you, and
-              why?</label
+          <div class="field-group">
+            <label class="q-title" for="resonance"
+              ><span class="q-num">1.</span> Which reference site(s) above
+              resonate most with you, and why?</label
             >
-            <span class="hint"
-              >For example: "I like how simple #1 is, though I also want to
+            <span class="q-hint"
+              >For example: "I love how clean #1 is, though I'd also like to
               share audio recordings like #3."</span
             >
             <textarea
               id="resonance"
               name="resonance"
-              placeholder="Share your first impressions..."
+              data-q="1"
+              placeholder="Share whatever caught your eye..."
             ></textarea>
           </div>
 
-          <fieldset>
+          <fieldset data-q="2">
             <legend>
-              2. How do you primarily want to work with people online?
+              <span class="q-num">2.</span> How do you imagine working with
+              people online?
             </legend>
-            <span class="hint"
-              >Select all options you'd like to offer now or in the near
-              future.</span
+            <span class="q-hint"
+              >Pick everything you'd like to offer now or grow into over
+              time.</span
             >
-            <div class="option-group">
-              <label class="option-item">
+            <div class="choice-list">
+              <label class="choice-card">
                 <input
                   type="checkbox"
                   name="offerings"
                   value="1:1 Private Sessions (Zoom / Google Meet)"
                 />
-                <span>1:1 Private Sessions (Zoom / Google Meet)</span>
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
+                  >💬 1:1 Private Sessions (Zoom / Google Meet)</span
+                >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="checkbox"
                   name="offerings"
                   value="Single Breakthrough Intensive Sessions (90–120 min)"
                 />
-                <span
-                  >Single "Breakthrough" Intensive Sessions (e.g., one 90–120
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
+                  >⚡ Single "Breakthrough" Intensive Sessions (e.g., one 90–120
                   minute deep-dive)</span
                 >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="checkbox"
                   name="offerings"
                   value="Multi-Session Transformation Packages"
                 />
-                <span
-                  >Multi-Session Packages (e.g., a 4-week or 3-month
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
+                  >🌿 Multi-Session Packages (e.g., a 4-week or 3-month
                   transformation package)</span
                 >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="checkbox"
                   name="offerings"
                   value="Live Group Coaching / Cohorts"
                 />
-                <span>Live Group Coaching / Cohorts</span>
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
+                  >👥 Live Group Coaching / Cohorts</span
+                >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="checkbox"
                   name="offerings"
                   value="Self-Paced Digital Products (Audios, PDFs, Mini-courses)"
                 />
-                <span
-                  >Self-Paced Digital Products (recorded NLP/hypnosis audios,
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
+                  >🎧 Self-Paced Digital Products (recorded NLP/hypnosis audios,
                   PDF workbooks, mini-courses)</span
                 >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="checkbox"
                   name="offerings"
                   value="Training / Certifying other NLP practitioners"
                 />
-                <span>Training / Certifying other NLP practitioners</span>
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
+                  >🎓 Training / Certifying other NLP practitioners</span
+                >
               </label>
             </div>
           </fieldset>
         </section>
 
-        <!-- Section: Audience & Positioning -->
-        <section class="card" aria-labelledby="audience-heading">
-          <h2 id="audience-heading">Part 3: Ideal Client &amp; Positioning</h2>
-          <p class="section-intro">
-            Understanding who you are speaking to shapes the words, structure,
-            and feel of your site.
+        <!-- Part III: Audience & Positioning -->
+        <section class="panel" aria-labelledby="audience-heading">
+          <div class="panel-header">
+            <div class="panel-icon-badge" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24">
+                <path
+                  d="M20.8 4.6a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                />
+              </svg>
+            </div>
+            <h2 id="audience-heading">Who You're Speaking To 🤍</h2>
+          </div>
+          <p class="panel-lead">
+            Knowing who you want to help sets the entire voice, pacing, and
+            warmth of the page.
           </p>
 
-          <fieldset>
-            <legend>3. Who is your primary audience?</legend>
-            <span class="hint"
-              >Pick the one main group you want your homepage to speak to
+          <fieldset data-q="3">
+            <legend>
+              <span class="q-num">3.</span> Who is your primary audience?
+            </legend>
+            <span class="q-hint"
+              >Choose the main group you want your homepage to speak to
               first.</span
             >
-            <div class="option-group">
-              <label class="option-item">
+            <div class="choice-list">
+              <label class="choice-card">
                 <input
                   type="radio"
                   name="audience"
                   value="Everyday individuals (stress, habits, confidence, personal growth)"
                 />
-                <span
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
                   >Everyday individuals (stress/anxiety management, habits,
                   confidence, personal growth)</span
                 >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="radio"
                   name="audience"
                   value="Executives, founders, or professionals (leadership, communication)"
                 />
-                <span
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
                   >Executives, founders, or professionals (leadership,
                   communication, high-pressure performance)</span
                 >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="radio"
                   name="audience"
                   value="Aspiring coaches / students learning NLP techniques"
                 />
-                <span>Aspiring coaches / students learning NLP techniques</span>
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
+                  >Aspiring coaches / students learning NLP techniques</span
+                >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input type="radio" name="audience" value="Other" />
-                <span>Other (specify below)</span>
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text">Other (specify below)</span>
               </label>
             </div>
-            <div class="inline-input">
+            <div class="sub-input">
               <input
                 type="text"
                 name="audienceOther"
+                data-q="3"
                 aria-label="Other audience details"
-                placeholder="If other, describe your audience here..."
+                placeholder="If other, tell me a bit about who they are..."
               />
             </div>
           </fieldset>
 
-          <div class="field-block">
-            <label class="question-label" for="core-problem"
-              >4. What is the #1 specific problem you help clients solve?</label
+          <div class="field-group">
+            <label class="q-title" for="core-problem"
+              ><span class="q-num">4.</span> What is the #1 specific shift or
+              problem you help clients with?</label
             >
-            <span class="hint"
+            <span class="q-hint"
               >For example: "Overcoming public speaking anxiety" or "Breaking
               repetitive habits."</span
             >
             <textarea
               id="core-problem"
               name="coreProblem"
-              placeholder="Describe the transformation or relief your clients come looking for..."
+              data-q="4"
+              placeholder="What brings people to your door—and how do they feel afterward?"
             ></textarea>
           </div>
 
-          <fieldset>
-            <legend>5. How do you want to frame "NLP" on your website?</legend>
-            <div class="option-group">
-              <label class="option-item">
+          <fieldset data-q="5">
+            <legend>
+              <span class="q-num">5.</span> How do you want to frame "NLP" on
+              your site?
+            </legend>
+            <div class="choice-list">
+              <label class="choice-card">
                 <input
                   type="radio"
                   name="nlpFraming"
                   value="Front and center — clients are actively searching for NLP"
                 />
-                <span
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
                   >Front and center — clients are actively searching for
                   NLP</span
                 >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="radio"
                   name="nlpFraming"
                   value="As one tool in my toolkit — focus on results/outcomes first"
                 />
-                <span
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
                   >As one tool in my toolkit — focus on the results and outcomes
                   rather than the NLP label</span
                 >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="radio"
                   name="nlpFraming"
                   value="Educational — explain clearly what NLP is (and isn't) to build trust"
                 />
-                <span
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
                   >Educational — explain clearly what NLP is (and isn't) to
                   build trust with newcomers</span
                 >
@@ -768,46 +1258,62 @@
           </fieldset>
         </section>
 
-        <!-- Section: Client Journey -->
-        <section class="card" aria-labelledby="journey-heading">
-          <h2 id="journey-heading">Part 4: Client Journey &amp; Booking</h2>
-          <p class="section-intro">
-            How someone goes from visiting your page to having their first
-            session with you.
+        <!-- Part IV: Client Journey -->
+        <section class="panel" aria-labelledby="journey-heading">
+          <div class="panel-header">
+            <div class="panel-icon-badge" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </div>
+            <h2 id="journey-heading">First Steps &amp; Booking 📅</h2>
+          </div>
+          <p class="panel-lead">
+            How someone goes from landing on your site to having their first
+            conversation with you.
           </p>
 
-          <fieldset>
-            <legend>6. How should a new client start working with you?</legend>
-            <div class="option-group">
-              <label class="option-item">
+          <fieldset data-q="6">
+            <legend>
+              <span class="q-num">6.</span> How should a new client start
+              working with you?
+            </legend>
+            <div class="choice-list">
+              <label class="choice-card">
                 <input
                   type="radio"
                   name="startingStep"
                   value="Book a Free 20–30 min Discovery Call first"
                 />
-                <span
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
                   >Book a <strong>Free 20–30 min Discovery Call</strong> first
                   (like Pattern Shift Coaching)</span
                 >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="radio"
                   name="startingStep"
                   value="Fill out an Application / Intake Form before talking"
                 />
-                <span
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
                   >Fill out an <strong>Application / Intake Form</strong> so I
                   can review them before we talk</span
                 >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="radio"
                   name="startingStep"
                   value="Buy a session, audio, or program directly online"
                 />
-                <span
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
                   >Buy a session, audio, or program
                   <strong>directly online</strong> without a prior call (like
                   Faith Hill Coaching)</span
@@ -816,12 +1322,12 @@
             </div>
           </fieldset>
 
-          <div class="field-block">
-            <label class="question-label" for="tools"
-              >7. Do you already use any tools for scheduling, video calls, or
-              payments?</label
+          <div class="field-group">
+            <label class="q-title" for="tools"
+              ><span class="q-num">7.</span> Do you already use any tools for
+              scheduling, video calls, or payments?</label
             >
-            <span class="hint"
+            <span class="q-hint"
               >For example: Calendly, Zoom, Google Meet, WhatsApp, Stripe,
               PayPal, or bank transfer.</span
             >
@@ -829,125 +1335,170 @@
               type="text"
               id="tools"
               name="tools"
-              placeholder="List any tools you already like using (or write 'None yet')..."
+              data-q="7"
+              placeholder="Anything you already enjoy using (or 'None yet')..."
             />
           </div>
         </section>
 
-        <!-- Section: Content & Trust -->
-        <section class="card" aria-labelledby="content-heading">
-          <h2 id="content-heading">Part 5: Content &amp; Trust Signals</h2>
-          <p class="section-intro">
-            What we already have to work with and how much you want to update
-            the site over time.
+        <!-- Part V: Content & Trust -->
+        <section class="panel" aria-labelledby="content-heading">
+          <div class="panel-header">
+            <div class="panel-icon-badge" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path
+                  d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+                />
+              </svg>
+            </div>
+            <h2 id="content-heading">What We Have to Work With 📖</h2>
+          </div>
+          <p class="panel-lead">
+            Zero pressure if you're starting from a blank slate—building from
+            scratch is half the fun.
           </p>
 
-          <fieldset>
-            <legend>8. Do you have existing materials we can feature?</legend>
-            <span class="hint"
-              >Check all that you already have ready (or almost ready).</span
+          <fieldset data-q="8">
+            <legend>
+              <span class="q-num">8.</span> Do you have existing materials we
+              can feature?
+            </legend>
+            <span class="q-hint"
+              >Check whatever you already have ready (or close to ready).</span
             >
-            <div class="option-group">
-              <label class="option-item">
+            <div class="choice-list">
+              <label class="choice-card">
                 <input
                   type="checkbox"
                   name="materials"
                   value="Client testimonials or case studies"
                 />
-                <span>Client testimonials or case studies</span>
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
+                  >Client testimonials or case studies</span
+                >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="checkbox"
                   name="materials"
                   value="Professional photos / headshots"
                 />
-                <span>Professional photos / headshots</span>
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text">Professional photos / headshots</span>
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="checkbox"
                   name="materials"
                   value="Certifications / credentials"
                 />
-                <span
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
                   >Certifications / credentials (e.g., ANLP, ABNLP, ICF,
                   etc.)</span
                 >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="checkbox"
                   name="materials"
                   value="Blog posts, articles, or newsletter"
                 />
-                <span>Blog posts, articles, or newsletter</span>
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
+                  >Blog posts, articles, or newsletter</span
+                >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="checkbox"
                   name="materials"
                   value="Audio recordings or videos (YouTube / Instagram)"
                 />
-                <span>Audio recordings or videos (YouTube / Instagram)</span>
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
+                  >Audio recordings or videos (YouTube / Instagram)</span
+                >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="checkbox"
                   name="materials"
                   value="None yet — starting completely fresh"
                 />
-                <span>None yet — starting completely fresh</span>
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
+                  >None yet — starting completely fresh</span
+                >
               </label>
             </div>
           </fieldset>
 
-          <fieldset>
+          <fieldset data-q="9">
             <legend>
-              9. Do you want to publish regular content (articles, videos, or a
-              newsletter) on the site?
+              <span class="q-num">9.</span> Do you want to publish regular
+              content (articles, videos, or a newsletter) on the site?
             </legend>
-            <div class="option-group">
-              <label class="option-item">
+            <div class="choice-list">
+              <label class="choice-card">
                 <input
                   type="radio"
                   name="regularContent"
                   value="Yes, I want a blog or resource library"
                 />
-                <span>Yes, I want a blog or resource library</span>
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
+                  >Yes, I want a blog or resource library</span
+                >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="radio"
                   name="regularContent"
                   value="Maybe later — keep it simple for now"
                 />
-                <span>Maybe later — keep it simple for now</span>
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
+                  >Maybe later — keep it simple for now</span
+                >
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="radio"
                   name="regularContent"
                   value="No, just a clean, static presentation site"
                 />
-                <span>No, just a clean, static presentation site</span>
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
+                  >No, just a clean, static presentation site</span
+                >
               </label>
             </div>
           </fieldset>
         </section>
 
-        <!-- Section: Look, Feel & Logistics -->
-        <section class="card" aria-labelledby="logistics-heading">
-          <h2 id="logistics-heading">Part 6: Look, Feel &amp; Logistics</h2>
-          <p class="section-intro">
-            A few final details to help plan the visual direction and setup.
+        <!-- Part VI: Aesthetic & Final Details -->
+        <section class="panel" aria-labelledby="logistics-heading">
+          <div class="panel-header">
+            <div class="panel-icon-badge" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              </svg>
+            </div>
+            <h2 id="logistics-heading">Aesthetic &amp; Final Details 🎨</h2>
+          </div>
+          <p class="panel-lead">
+            The visual mood, language, and a couple of quick logistics.
           </p>
 
-          <div class="field-block">
-            <label class="question-label" for="brand-words"
-              >10. Pick 3 words that describe how your brand should feel:</label
+          <div class="field-group">
+            <label class="q-title" for="brand-words"
+              ><span class="q-num">10.</span> Pick 3 words that describe how
+              your brand should feel:</label
             >
-            <span class="hint"
+            <span class="q-hint"
               >For example: Warm, Grounded, Minimalist, Approachable, Calm,
               Executive, Bold.</span
             >
@@ -955,83 +1506,94 @@
               type="text"
               id="brand-words"
               name="brandWords"
+              data-q="10"
               placeholder="Word 1, Word 2, Word 3"
             />
           </div>
 
-          <div class="field-block">
-            <label class="question-label" for="other-inspiration"
-              >11. Any other websites (in any industry) whose design or colors
-              you love?</label
+          <div class="field-group">
+            <label class="q-title" for="other-inspiration"
+              ><span class="q-num">11.</span> Any other websites (in any field)
+              whose look or colors you love?</label
             >
             <input
               type="text"
               id="other-inspiration"
               name="otherInspiration"
-              placeholder="Paste links or describe what you like about them..."
+              data-q="11"
+              placeholder="Drop a link or describe the vibe you're drawn to..."
             />
           </div>
 
-          <fieldset>
+          <fieldset data-q="12">
             <legend>
-              12. Do you already own a domain name (e.g., yourname.com)?
+              <span class="q-num">12.</span> Do you already own a domain name
+              (e.g., yourname.com)?
             </legend>
-            <div class="option-group">
-              <label class="option-item">
+            <div class="choice-list">
+              <label class="choice-card">
                 <input
                   type="radio"
                   name="domainStatus"
                   value="Yes, I already own one"
                 />
-                <span>Yes, I already own one</span>
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text">Yes, I already own one</span>
               </label>
-              <label class="option-item">
+              <label class="choice-card">
                 <input
                   type="radio"
                   name="domainStatus"
                   value="No, I need help choosing and registering one"
                 />
-                <span>No, I need help choosing and registering one</span>
+                <span class="control-indicator" aria-hidden="true"></span>
+                <span class="choice-text"
+                  >No, I'll take your help choosing and registering one</span
+                >
               </label>
             </div>
-            <div class="inline-input">
+            <div class="sub-input">
               <input
                 type="text"
                 name="domainName"
+                data-q="12"
                 aria-label="Domain name if owned or desired ideas"
                 placeholder="If yes, write your domain here (or share name ideas if no)..."
               />
             </div>
           </fieldset>
 
-          <div class="field-block">
-            <label class="question-label" for="languages"
-              >13. What language(s) does the website need to be in?</label
+          <div class="field-group">
+            <label class="q-title" for="languages"
+              ><span class="q-num">13.</span> What language(s) does the website
+              need to be in?</label
             >
             <input
               type="text"
               id="languages"
               name="languages"
+              data-q="13"
               placeholder="e.g., English, Serbian, Bilingual..."
             />
           </div>
 
-          <div class="field-block">
-            <label class="question-label" for="timeline"
-              >14. Is there a target date or event you are aiming to launch
-              by?</label
+          <div class="field-group">
+            <label class="q-title" for="timeline"
+              ><span class="q-num">14.</span> Any target date in mind—or are we
+              keeping things relaxed?</label
             >
             <input
               type="text"
               id="timeline"
               name="timeline"
+              data-q="14"
               placeholder="e.g., Within a month, flexible, no rush..."
             />
           </div>
 
-          <div class="field-block two-col">
+          <div class="field-group grid-2">
             <div>
-              <label class="question-label" for="sender-name">Your Name</label>
+              <label class="q-title" for="sender-name">Your Name</label>
               <input
                 type="text"
                 id="sender-name"
@@ -1041,9 +1603,7 @@
               />
             </div>
             <div>
-              <label class="question-label" for="sender-email"
-                >Your Email</label
-              >
+              <label class="q-title" for="sender-email">Your Email</label>
               <input
                 type="email"
                 id="sender-email"
@@ -1054,52 +1614,84 @@
             </div>
           </div>
 
-          <div class="actions">
+          <div class="action-row">
             <button type="submit" id="submitBtn" class="btn-primary">
-              Send My Answers
+              <svg class="icon" viewBox="0 0 24 24">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+              Send to Mišo
             </button>
           </div>
 
           <div id="errorBanner" class="error-banner" role="alert">
-            <strong>Could not send your answers.</strong> Please check your
-            connection and try again.
+            <strong>Something didn't go through.</strong> Check your connection
+            and try once more—or just message Mišo directly.
           </div>
         </section>
       </form>
 
-      <!-- Custom Thank-You View with Document Export & Form Reset -->
-      <section class="thank-you-card" id="thankYouCard" aria-live="polite">
-        <span class="eyebrow">Received</span>
-        <h2 id="thankYouHeading">Thank you!</h2>
-        <p class="section-intro">
-          Your discovery brief has been sent. You can also download a copy as
-          Markdown (<code>.md</code>) or save/print it as a PDF for your
-          records.
+      <!-- Custom Thank-You Screen with Markdown & PDF Export -->
+      <section class="thank-you-panel" id="thankYouCard" aria-live="polite">
+        <div class="hero-badge">
+          <svg class="icon" viewBox="0 0 24 24">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          Sent to Mišo
+        </div>
+        <h2 id="thankYouHeading">Got it — thank you! ☕</h2>
+        <p class="thank-you-message">
+          Everything landed safely in my inbox. I'll read through your notes
+          properly, and we can talk through the details soon—ideally over
+          coffee.
+        </p>
+        <p class="thank-you-sub">
+          If you'd like a copy for yourself, you can download it as Markdown
+          (<code>.md</code>) or save it as a PDF below.
         </p>
 
-        <div class="actions">
+        <div class="action-row">
           <button type="button" id="downloadMdBtn" class="btn-primary">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
             Download Markdown (.md)
           </button>
-          <button type="button" id="printPdfBtn" class="btn-secondary">
+          <button type="button" id="printPdfBtn" class="btn-soft">
+            <svg class="icon" viewBox="0 0 24 24">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path
+                d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
+              />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
             Save / Print PDF
           </button>
-          <button type="button" id="backToFormBtn" class="btn-secondary">
+          <button type="button" id="backToFormBtn" class="btn-soft">
+            <svg class="icon" viewBox="0 0 24 24">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
             Back to Form
           </button>
         </div>
 
-        <pre id="mdPreview" class="md-preview"></pre>
+        <pre id="mdPreview" class="doc-preview"></pre>
       </section>
 
-      <footer>
-        Take your time — this is simply a starting point for our conversation.
+      <footer class="page-footer">
+        Take your time with this—we'll figure out the rest together.
+        &nbsp;·&nbsp; <span>Mišo</span> 🌿
       </footer>
-    </div>
+    </main>
 
     <script>
       const form = document.getElementById("discoveryForm");
       const inspirationSection = document.getElementById("inspirationSection");
+      const progressBarWrap = document.getElementById("progressBarWrap");
+      const progressFill = document.getElementById("progressFill");
+      const progressLabel = document.getElementById("progressLabel");
       const thankYouCard = document.getElementById("thankYouCard");
       const thankYouHeading = document.getElementById("thankYouHeading");
       const mdPreview = document.getElementById("mdPreview");
@@ -1111,6 +1703,27 @@
 
       let lastMarkdown = "";
       let lastSlugName = "nlp-discovery-brief";
+
+      function updateProgress() {
+        const answered = new Set();
+        form.querySelectorAll("[data-q]").forEach((el) => {
+          const qNum = el.getAttribute("data-q");
+          if (el.tagName === "FIELDSET") {
+            const hasChecked = el.querySelector("input:checked");
+            if (hasChecked) answered.add(qNum);
+          } else if (el.value && el.value.trim().length > 0) {
+            answered.add(qNum);
+          }
+        });
+
+        const count = answered.size;
+        const pct = Math.round((count / 14) * 100);
+        progressFill.style.width = `${pct}%`;
+        progressLabel.textContent = `${count} of 14 answered`;
+      }
+
+      form.addEventListener("input", updateProgress);
+      form.addEventListener("change", updateProgress);
 
       function buildMarkdownDocument(formData) {
         const getSingle = (key) => (formData.get(key) || "").trim();
@@ -1264,7 +1877,6 @@
         }`;
 
         submitBtn.disabled = true;
-        submitBtn.textContent = "Sending...";
         errorBanner.classList.remove("visible");
 
         try {
@@ -1286,12 +1898,13 @@
             throw new Error("Formspree response not ok");
           }
 
-          // Reset form fields and show custom thank-you card
           form.reset();
+          updateProgress();
           form.hidden = true;
           inspirationSection.hidden = true;
+          progressBarWrap.hidden = true;
 
-          thankYouHeading.textContent = `Thank you, ${senderName}!`;
+          thankYouHeading.textContent = `Got it — thank you, ${senderName}! ☕`;
           mdPreview.textContent = markdownDoc;
           thankYouCard.classList.add("visible");
 
@@ -1301,7 +1914,6 @@
           errorBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = "Send My Answers";
         }
       });
 
@@ -1325,9 +1937,11 @@
 
       backToFormBtn.addEventListener("click", function () {
         form.reset();
+        updateProgress();
         thankYouCard.classList.remove("visible");
         form.hidden = false;
         inspirationSection.hidden = false;
+        progressBarWrap.hidden = false;
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     </script>
